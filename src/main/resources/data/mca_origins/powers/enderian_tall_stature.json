@@ -1,0 +1,9 @@
+{
+  "type": "origins:attribute",
+  "modifier": {
+    "id": "mca_origins:enderian_tall_stature",
+    "attribute": "minecraft:generic.scale",
+    "operation": "add_value",
+    "amount": 0.45
+  }
+}

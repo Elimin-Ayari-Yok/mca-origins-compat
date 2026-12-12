@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "mca_origins",
+  "version": "${version}",
+  "name": "MCA Origins Compat",
+  "description": "Connects MCA Reborn and Origins: children have a configurable chance (default 50%) to inherit their parent's Origin race, and each individual advantage/disadvantage power is independently rolled (default 50%).",
+  "authors": [
+    "Elimin Ayarı Yok"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/user/elayariyok"
+  },
+  "license": "MIT",
+  "icon": "assets/mca_origins/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.mcaorigins.McaOriginsMod"
+    ],
+    "client": [
+      "com.mcaorigins.client.McaOriginsClient"
+    ],
+    "modmenu": [
+      "com.mcaorigins.compat.McaOriginsModMenu"
+    ],
+    "cardinal-components-entity": [
+      "com.mcaorigins.component.McaOriginsComponents"
+    ]
+  },
+  "mixins": [
+    "mca_origins.mixins.json"
+  ],
+  "custom": {
+    "cardinal-components": [
+      "mca_origins:villager_origin"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "mca": ">=7.7.0",
+    "origins": ">=1.13.0-pre.1",
+    "apoli": ">=2.11.0",
+    "cardinal-components-base": ">=6.0.0",
+    "cardinal-components-entity": ">=6.0.0"
+  },
+  "suggests": {
+    "cloth-config2": ">=15.0.0",
+    "modmenu": "*"
+  }
+}

@@ -1,0 +1,73 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.ladysnake.org/releases' }
+    maven { url = 'https://maven.shedaniel.me/' }
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Exact mod JARs provided by the user (remapped from intermediary to yarn by Fabric Loom)
+    modCompileOnly files('libs/nested/mca-compile-7.7.36-beta.3+1.21.1.jar')
+    modCompileOnly files('libs/Origins-1.13.0-pre.4+mc.1.21.1.jar')
+
+    // Exact nested libraries bundled inside Origins 1.13.0-pre.4+mc.1.21.1
+    modCompileOnly files('libs/nested/apoli-2.12.0-pre.4+mc.1.21.1.jar')
+    modCompileOnly files('libs/nested/calio-1.14.0+mc.1.21.x.jar')
+    modCompileOnly files('libs/nested/cardinal-components-base-6.1.0.jar')
+    modCompileOnly files('libs/nested/cardinal-components-entity-6.1.0.jar')
+    modCompileOnly files('libs/nested/cloth-config-fabric-15.0.127-fabric.jar')
+    modCompileOnly files('libs/nested/modmenu-11.0.1.jar')
+    modCompileOnly files('libs/nested/additionalentityattributes-1.8.0+1.21.jar')
+    modCompileOnly files('libs/nested/PlayerAbilityLib-1.10.0.jar')
+
+    // Unit testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}

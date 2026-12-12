@@ -1,0 +1,20 @@
+# Gradle & Fabric Loom
+.gradle/
+build/
+run/
+out/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+logs/
+
+# Third-party mod JARs & build releases (do not commit third-party jars)
+libs/*.jar
+libs/nested/*.jar
+release/*.jar
+release/*.png
+release/*.jpg
